@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Majo | Desarrolladora Full Stack</title>
+  <meta name="description" content="Desarrolladora web full stack en Tucumán. Sistemas de gestión a medida y sitios web para negocios.">
+
+  <!-- Vista previa al compartir el link (WhatsApp, LinkedIn) -->
+  <meta property="og:title" content="Majo | Desarrolladora Full Stack">
+  <meta property="og:description" content="Sistemas de gestión a medida y sitios web para negocios. Tucumán, Argentina.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1E1530">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="header">
+    <div class="contenedor header__fila">
+      <a href="#inicio" class="logo">
+        <span class="logo__icono">mj</span>
+        <span class="logo__texto">majo<span class="acento">.dev</span></span>
+      </a>
+
+      <!-- Botón de menú: solo se ve en celular -->
+      <button class="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="menu" class="nav" aria-label="Secciones">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#contacto" class="nav__contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== INICIO ===== -->
+    <section id="inicio" class="contenedor hero">
+      <div class="hero__texto">
+        <span class="badge"><span class="badge__punto"></span>Disponible para trabajos y proyectos freelance</span>
+        <h1>Hola, soy Majo.<br>Hago sistemas que resuelven problemas reales.</h1>
+        <p class="hero__bajada">Desarrolladora web full stack en Tucumán. Diseño y programo sistemas de gestión a medida y sitios web para negocios, con foco en que sean simples de usar todos los días.</p>
+        <div class="botones">
+          <a href="#proyectos" class="boton boton--principal">Ver proyectos</a>
+          <a href="#contacto" class="boton boton--borde">Contactame</a>
+          <!-- Cuando tengas el CV (cv.pdf en esta carpeta): <a href="cv.pdf" class="boton boton--borde" download>Descargar CV</a> -->
+        </div>
+        <p class="stack-linea">Node.js · Express · MySQL · JavaScript · HTML · CSS</p>
+      </div>
+      <div class="hero__foto">
+
+        <img src="img/foto.jpg" alt="Foto de Majo" width="768" height="1024">
+      </div>
+    </section>
+
+    <!-- ===== SOBRE MÍ ===== -->
+    <section id="sobre-mi" class="seccion-oscura">
+      <div class="contenedor sobre">
+        <div class="sobre__texto">
+          <p class="etiqueta etiqueta--clara">// sobre mí</p>
+          <h2>Software para el día a día de un negocio</h2>
+          <p>Terminé de cursar la Tecnicatura Universitaria en Programación en la UTN Facultad Regional Tucumán y estoy desarrollando, junto a un cliente real, el sistema de stock de una panadería. Me gusta entender cómo funciona un negocio por dentro y convertir sus problemas diarios en herramientas concretas: control de stock, alertas, reportes.</p>
+          <p>Trabajo por etapas: construyo una pieza, la pruebo y recién ahí sigo con la siguiente.</p>
+        </div>
+        <div class="codigo">
+          <div class="codigo__barra">majo.js</div>
+<pre class="codigo__cuerpo">const majo = {
+  rol: <span class="str">"Desarrolladora Full Stack"</span>,
+  formacion: <span class="str">"Tec. en Programación · UTN FRT"</span>,
+  stack: [<span class="str">"Node.js"</span>, <span class="str">"Express"</span>, <span class="str">"MySQL"</span>, <span class="str">"JS"</span>],
+  ubicacion: <span class="str">"Tucumán, Argentina"</span>,
+  modalidad: <span class="str">"Remoto o híbrido"</span>
+};</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICIOS ===== -->
+    <section id="servicios" class="contenedor seccion">
+      <div class="seccion__titulo">
+        <p class="etiqueta">// servicios</p>
+        <h2>¿Qué puedo hacer por tu negocio?</h2>
+      </div>
+      <div class="grilla grilla--servicios">
+        <div class="tarjeta">
+          <span class="tarjeta__numero">01</span>
+          <h3>Sistemas de gestión</h3>
+          <p>Stock, proveedores, movimientos y alertas en un solo lugar, con reportes en Excel y PDF.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="tarjeta__numero">02</span>
+          <h3>Sitios web</h3>
+          <p>Páginas para negocios y emprendimientos, que se ven bien en el celular y tienen contacto directo por WhatsApp.</p>
+        </div>
+        <div class="tarjeta">
+          <span class="tarjeta__numero">03</span>
+          <h3>Mejoras a tu sistema</h3>
+          <p>Nuevas funciones, cargas masivas desde Excel y arreglos sobre lo que ya usás.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROYECTOS ===== -->
+    <section id="proyectos" class="contenedor seccion">
+      <div class="seccion__titulo">
+        <p class="etiqueta">// proyectos</p>
+        <h2>Proyectos</h2>
+      </div>
+
+      <!-- Proyecto destacado -->
+      <article class="proyecto-destacado">
+
+        <img src="img/giorgini.png" alt="Pantalla de movimientos del sistema de stock de Giorgini" class="proyecto-destacado__imagen" loading="lazy">
+        <div class="proyecto-destacado__info">
+          <span class="chip chip--acento">● Cliente real</span>
+          <h3>Giorgini Panetteria</h3>
+          <p>Sistema de stock a medida para una panadería, desarrollado con mi compañera de carrera junto al cliente y probado en el negocio real.</p>
+          <!-- Si querés nombrarla: "desarrollado con <a href='LINK-DE-SU-PORTFOLIO'>Nombre</a>" -->
+          <p><strong>Mi parte:</strong> todo el backend. La API en Node.js y Express, el diseño de la base de datos MySQL y la conexión entre ambos.</p>
+          <ul>
+            <li>Lotes con vencimiento (FIFO/FEFO) y colores según la fecha</li>
+            <li>Alertas de stock con descarga en Excel y PDF</li>
+            <li>Carga masiva de stock subiendo un Excel</li>
+          </ul>
+          <p class="stack-linea">Node.js · Express · MySQL · JavaScript</p>
+          <div class="botones">
+            <a href="#" class="boton boton--oscuro boton--chico">Caso de estudio</a>
+            <a href="#" class="boton boton--gris boton--chico" target="_blank" rel="noopener">Código</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="grilla grilla--proyectos">
+        <article class="proyecto">
+          <img src="img/gestion-comercial.png" alt="Tablero del sistema de gestión comercial con ventas del mes" class="proyecto__imagen" loading="lazy">
+          <div class="proyecto__info">
+            <span class="chip chip--azul">Proyecto UTN · equipo de 3</span>
+            <h3>Sistema de gestión comercial</h3>
+            <p>Sistema completo para un comercio: clientes, ventas, productos, facturación, stock y cuenta corriente. Mi parte: la API de clientes con cuenta corriente y el tablero de inicio.</p>
+            <p class="stack-linea">Node.js · Express · API REST</p>
+          </div>
+        </article>
+        <article class="proyecto">
+          <div class="placeholder proyecto__imagen">[Captura o boceto]</div>
+          <div class="proyecto__info">
+            <span class="chip chip--ambar">En desarrollo</span>
+            <h3>Farmacias de turno Tucumán</h3>
+            <p>Web para ver qué farmacias están de turno cerca tuyo, con mapa y filtro "abierta ahora".</p>
+            <!-- Cuando definas las tecnologías: <p class="stack-linea">JavaScript · ...</p> -->
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== TRAYECTORIA ===== -->
+    <section id="trayectoria" class="seccion-gris">
+      <div class="contenedor trayectoria">
+        <div class="seccion__titulo">
+          <p class="etiqueta">// trayectoria</p>
+          <h2>Formación y experiencia</h2>
+        </div>
+        <ol class="linea-tiempo">
+          <li>
+            <span class="linea-tiempo__fecha">2026 — Actualidad</span>
+            <div>
+              <h3>Proyecto con cliente real · Giorgini Panetteria</h3>
+              <p>Desarrollo del backend del sistema de stock junto al cliente: relevamiento, nuevas funciones y pruebas en el negocio.</p>
+            </div>
+          </li>
+          <li>
+            <span class="linea-tiempo__fecha">Cursado completo</span>
+            <div>
+              <h3>Tecnicatura Universitaria en Programación · UTN Facultad Regional Tucumán</h3>
+              <p>Cursado finalizado, en etapa de presentación del proyecto final. JavaScript, Node.js, bases de datos y desarrollo en equipo.</p>
+            </div>
+          </li>
+          <li>
+            <span class="linea-tiempo__fecha">En pausa</span>
+            <div>
+              <h3>Licenciatura en Biotecnología · Universidad Nacional de Tucumán</h3>
+              <p>La pausé para dedicarme a programación. Mi meta es retomarla y terminarla.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section id="contacto" class="contenedor seccion">
+      <div class="seccion__titulo">
+        <p class="etiqueta">// contacto</p>
+        <h2>Hablemos</h2>
+      </div>
+      <div class="grilla grilla--contacto">
+        <div class="tarjeta tarjeta--grande">
+          <h3>¿Sos de una empresa?</h3>
+          <p>Busco mi próximo puesto como desarrolladora full stack o backend jr.</p>
+          <div class="botones">
+            <a href="https://github.com/MajoAndrada18" class="boton boton--oscuro boton--chico" target="_blank" rel="noopener">GitHub</a>
+            <!-- Cuando los tengas:
+            <a href="https://www.linkedin.com/in/TU-USUARIO" class="boton boton--gris boton--chico" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="cv.pdf" class="boton boton--gris boton--chico" download>Descargar CV</a>
+            -->
+          </div>
+        </div>
+        <div class="tarjeta tarjeta--grande tarjeta--acento">
+          <h3>¿Tenés un negocio?</h3>
+          <p>Contame qué necesitás y te paso una propuesta sin compromiso.</p>
+          <div class="botones">
+            <!-- WhatsApp: 549 + código de área sin 0 + número sin 15. Ej: 5493811234567 -->
+            <a href="https://wa.me/549XXXXXXXXXX" class="boton boton--blanco boton--chico" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="mailto:tu@email.com" class="boton boton--borde-blanco boton--chico">tu@email.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PIE ===== -->
+  <footer class="footer">
+    <div class="contenedor footer__fila">
+      <span>Majo · Tucumán, Argentina · <span id="anio"></span></span>
+      <span class="stack-linea">hecho a mano con HTML, CSS y mate</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
