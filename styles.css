@@ -209,6 +209,32 @@ a:hover { color: var(--acento-oscuro); }
 .tarjeta--acento { background: var(--acento); border-color: var(--acento); color: #fff; }
 .tarjeta--acento p { color: #EDE6FB; }
 
+/* ----- Formulario de contacto ----- */
+.formulario { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+.formulario__campo { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #fff; }
+.formulario input,
+.formulario textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 400;
+  font-size: 15px;
+}
+.formulario textarea { resize: vertical; min-height: 110px; }
+.formulario input:focus-visible,
+.formulario textarea:focus-visible { outline: 3px solid #C4B0FF; outline-offset: 1px; }
+.formulario button { align-self: flex-start; border: none; cursor: pointer; font: inherit; font-weight: 600; font-size: 14px; }
+.formulario button:disabled { opacity: .7; cursor: wait; }
+.formulario__trampa { position: absolute; left: -9999px; }
+.formulario__estado { font-size: 15px; font-weight: 600; color: #fff; }
+.formulario__estado:empty { display: none; }
+.formulario__alternativa { font-size: 14px; }
+.tarjeta--acento .formulario__alternativa a { color: #fff; font-weight: 600; }
+
 /* ----- Proyectos ----- */
 .proyecto-destacado { background: #fff; border: 1px solid var(--borde); border-radius: 22px; overflow: hidden; display: flex; flex-wrap: wrap; }
 .proyecto-destacado__imagen { flex: 1 1 420px; min-width: 0; min-height: 300px; object-fit: cover; object-position: center; }

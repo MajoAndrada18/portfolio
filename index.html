@@ -205,7 +205,7 @@
       <div class="grilla grilla--contacto">
         <div class="tarjeta tarjeta--grande">
           <h3>¿Sos de una empresa?</h3>
-          <p>Busco mi próximo puesto como desarrolladora full stack o backend jr.</p>
+          <p>Busco mi primer puesto como desarrolladora backend o full stack jr.</p>
           <div class="botones">
             <a href="https://github.com/MajoAndrada18" class="boton boton--oscuro boton--chico" target="_blank" rel="noopener">GitHub</a>
             <a href="cv.pdf" class="boton boton--gris boton--chico" download>Descargar CV</a>
@@ -215,11 +215,26 @@
         <div class="tarjeta tarjeta--grande tarjeta--acento">
           <h3>¿Tenés un negocio?</h3>
           <p>Contame qué necesitás y te paso una propuesta sin compromiso.</p>
-          <div class="botones">
-            <!-- WhatsApp: 549 + código de área sin 0 + número sin 15. Ej: 5493811234567 -->
-            <a href="https://wa.me/549XXXXXXXXXX" class="boton boton--blanco boton--chico" target="_blank" rel="noopener">WhatsApp</a>
-            <a href="mailto:tu@email.com" class="boton boton--borde-blanco boton--chico">tu@email.com</a>
-          </div>
+          <!-- Formulario de Netlify: funciona cuando el sitio está publicado en Netlify, no con Live Server -->
+          <form class="formulario" name="contacto" method="POST" action="/gracias.html" data-netlify="true" netlify-honeypot="campo-trampa">
+            <input type="hidden" name="form-name" value="contacto">
+            <p class="formulario__trampa"><label>No completar: <input name="campo-trampa"></label></p>
+            <label class="formulario__campo">
+              <span>Nombre</span>
+              <input type="text" name="nombre" autocomplete="name" required>
+            </label>
+            <label class="formulario__campo">
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label class="formulario__campo">
+              <span>¿Qué necesitás?</span>
+              <textarea name="mensaje" rows="4" required placeholder="Ej: tengo una peluquería y quiero que los clientes saquen turno online"></textarea>
+            </label>
+            <button type="submit" class="boton boton--blanco boton--chico">Enviar mensaje</button>
+            <p class="formulario__estado" role="status" aria-live="polite"></p>
+          </form>
+          <p class="formulario__alternativa">O escribime a <a href="mailto:majoandrada18@gmail.com">majoandrada18@gmail.com</a></p>
         </div>
       </div>
     </section>
