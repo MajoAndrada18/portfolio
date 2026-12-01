@@ -245,6 +245,15 @@ a:hover { color: var(--acento-oscuro); }
 
 .proyecto { background: #fff; border: 1px solid var(--borde); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
 .proyecto__imagen { width: 100%; height: auto; aspect-ratio: 1876 / 871; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--borde); }
+.proyecto__codigo {
+  display: flex; align-items: center;
+  background: #120C1F;
+  overflow: hidden;
+  padding: 20px 24px;
+}
+.proyecto__codigo pre { margin: 0; font-family: var(--fuente-codigo); font-size: 12.5px; line-height: 1.7; color: #DDD6EA; white-space: pre; }
+.proyecto__codigo .str { color: #C4B0FF; }
+.proyecto__codigo .comentario { color: #8E84A3; }
 .proyecto__info { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
 .proyecto__info h3 { font-size: 24px; }
 .proyecto__info > p:not(.stack-linea) { font-size: 15px; color: var(--texto-suave); }
