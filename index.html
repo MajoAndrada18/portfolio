@@ -153,21 +153,21 @@
           </div>
         </article>
         <article class="proyecto">
-          <div class="proyecto__imagen proyecto__codigo" aria-label="Ejemplo de respuesta de la API de Agendame">
-<pre><span class="comentario">// GET /api/servicios</span>
-[
-  { nombre: <span class="str">"Corte de pelo"</span>, duracion_min: 30, precio: <span class="str">"12000.00"</span> },
-  { nombre: <span class="str">"Color"</span>, duracion_min: 90, precio: <span class="str">"35000.00"</span> },
-  ...
-]</pre>
+          <div class="proyecto__imagen proyecto__codigo" aria-label="Modelo de datos de Obra al día">
+<pre><span class="comentario">// modelo de datos (en diseño)</span>
+cliente  ──<  trabajos  ──<  turnos
+                  │
+                  ├── materiales y horas
+                  ├── fotos
+                  └── presupuesto y pagos</pre>
           </div>
           <div class="proyecto__info">
-            <span class="chip chip--ambar">Proyecto personal · en desarrollo</span>
-            <h3>Agendame</h3>
-            <p>Sistema de turnos online para negocios: el cliente elige servicio, día y horario, y el negocio administra todo desde un panel. Calcula los horarios libres según la duración de cada servicio y evita turnos superpuestos.</p>
+            <span class="chip chip--ambar">Proyecto personal · usuario real · en desarrollo</span>
+            <h3>Obra al día</h3>
+            <p>Sistema de gestión para un electricista que trabaja por su cuenta: agenda de turnos, historial de trabajos por cliente, materiales, presupuestos y pagos. Lo desarrollo sola, a partir de un relevamiento con el usuario.</p>
             <p class="stack-linea">Node.js · Express · MySQL</p>
             <div class="botones">
-              <a href="https://github.com/MajoAndrada18/Agendame" class="boton boton--gris boton--chico" target="_blank" rel="noopener">Ver código</a>
+              <a href="https://github.com/MajoAndrada18/obra-al-dia" class="boton boton--gris boton--chico" target="_blank" rel="noopener">Ver código</a>
             </div>
           </div>
         </article>
