@@ -198,6 +198,15 @@ a:hover { color: var(--acento-oscuro); }
 .grilla--servicios { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 .grilla--proyectos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grilla--contacto { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grilla--tecnologias { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+/* ----- Tecnologías ----- */
+.tecnologias { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tecnologias li {
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--fondo); border: 1px solid var(--borde);
+  font-family: var(--fuente-codigo); font-size: 13px; color: var(--tinta);
+}
 
 .tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
 .tarjeta h3 { font-size: 22px; }
