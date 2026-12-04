@@ -77,3 +77,55 @@ if (formulario) {
     }
   });
 }
+
+// 6) Paginación de proyectos: muestra de a 2 tarjetas por página
+const grillaProyectos = document.querySelector('.grilla--proyectos');
+const paginacion = document.querySelector('.paginacion');
+if (grillaProyectos && paginacion) {
+  const POR_PAGINA = 2;
+  const tarjetas = [...grillaProyectos.querySelectorAll('.proyecto')];
+  const totalPaginas = Math.ceil(tarjetas.length / POR_PAGINA);
+
+  function mostrarPagina(pagina, desplazar) {
+    tarjetas.forEach((tarjeta, i) => {
+      tarjeta.hidden = Math.floor(i / POR_PAGINA) !== pagina - 1;
+    });
+    paginacion.querySelectorAll('[data-pagina]').forEach((boton) => {
+      const actual = Number(boton.dataset.pagina) === pagina;
+      boton.classList.toggle('activa', actual);
+      if (actual) boton.setAttribute('aria-current', 'page');
+      else boton.removeAttribute('aria-current');
+    });
+    paginacion.querySelector('.paginacion__anterior').disabled = pagina === 1;
+    paginacion.querySelector('.paginacion__siguiente').disabled = pagina === totalPaginas;
+    paginacion.dataset.actual = pagina;
+
+    // Si la grilla quedó arriba de la pantalla, vuelve a mostrarla
+    if (desplazar && grillaProyectos.getBoundingClientRect().top < 0) {
+      grillaProyectos.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  if (totalPaginas > 1) {
+    const boton = (texto, clase, etiqueta) =>
+      `<button type="button" class="paginacion__boton ${clase}" aria-label="${etiqueta}">${texto}</button>`;
+    let html = boton('←', 'paginacion__anterior', 'Página anterior');
+    for (let p = 1; p <= totalPaginas; p++) {
+      html += `<button type="button" class="paginacion__boton" data-pagina="${p}" aria-label="Página ${p}">${p}</button>`;
+    }
+    html += boton('→', 'paginacion__siguiente', 'Página siguiente');
+    paginacion.innerHTML = html;
+    paginacion.hidden = false;
+
+    paginacion.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b || b.disabled) return;
+      const actual = Number(paginacion.dataset.actual);
+      if (b.dataset.pagina) mostrarPagina(Number(b.dataset.pagina), true);
+      else if (b.classList.contains('paginacion__anterior')) mostrarPagina(actual - 1, true);
+      else mostrarPagina(actual + 1, true);
+    });
+
+    mostrarPagina(1, false);
+  }
+}

@@ -196,7 +196,7 @@ a:hover { color: var(--acento-oscuro); }
 
 .grilla { display: grid; gap: 20px; }
 .grilla--servicios { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-.grilla--proyectos { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.grilla--proyectos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grilla--contacto { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 
 .tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
@@ -275,7 +275,25 @@ a:hover { color: var(--acento-oscuro); }
 .footer__fila { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: var(--texto-tenue); }
 
 /* ----- Celular ----- */
+/* ----- Paginación de proyectos ----- */
+.grilla--proyectos { scroll-margin-top: 100px; }
+.proyecto[hidden] { display: none; }
+.paginacion { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 28px; }
+.paginacion[hidden] { display: none; }
+.paginacion__boton {
+  min-width: 42px; height: 42px; padding: 0 12px;
+  border: 1.5px solid var(--borde-fuerte); border-radius: 999px;
+  background: #fff; color: var(--tinta);
+  font-family: var(--fuente-codigo); font-size: 14px; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.paginacion__boton:hover:not(:disabled) { border-color: var(--tinta); }
+.paginacion__boton.activa { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
+.paginacion__boton:disabled { opacity: .4; cursor: default; }
+.paginacion__boton:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
 @media (max-width: 760px) {
+  .grilla--proyectos { grid-template-columns: 1fr; }
   .contenedor { padding-left: 20px; padding-right: 20px; }
   .menu-boton { display: flex; }
 

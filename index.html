@@ -144,15 +144,6 @@
 
       <div class="grilla grilla--proyectos">
         <article class="proyecto">
-          <img src="img/gestion-comercial.png" alt="Tablero del sistema de gestión comercial con ventas del mes" class="proyecto__imagen" loading="lazy">
-          <div class="proyecto__info">
-            <span class="chip chip--azul">Proyecto UTN · equipo de 3</span>
-            <h3>Sistema de gestión comercial</h3>
-            <p>Sistema completo para un comercio: clientes, ventas, productos, facturación, stock y cuenta corriente. Mi parte: la API de clientes con cuenta corriente y el tablero de inicio.</p>
-            <p class="stack-linea">Node.js · Express · API REST</p>
-          </div>
-        </article>
-        <article class="proyecto">
           <img src="img/obra-al-dia-mockup.png" alt="Tres pantallas de Obra al día en el celular: el inicio con los turnos del día, la agenda con el calendario del mes y la página de un trabajo con su presupuesto y cobros" class="proyecto__imagen" loading="lazy">
           <div class="proyecto__info">
             <span class="chip chip--ambar">Proyecto personal · usuario real</span>
@@ -161,7 +152,31 @@
             <p class="stack-linea">Node.js · Express · MySQL · PDFKit</p>
           </div>
         </article>
+        <article class="proyecto">
+          <img src="img/ordenes-de-trabajo-mockup.png" alt="Tres pantallas de Órdenes de trabajo en el celular: la orden actual como una tarjeta con botones Hecha y Descartar, los motivos para descartar una orden y la lista de órdenes con su estado" class="proyecto__imagen" loading="lazy">
+          <div class="proyecto__info">
+            <span class="chip chip--ambar">Proyecto personal · usuario real</span>
+            <h3>Órdenes de trabajo</h3>
+            <p>App web para que un técnico de mantenimiento industrial resuelva desde el celular su planilla semanal de órdenes de trabajo. Lee la planilla en PDF, Excel o CSV, muestra una orden por vez para marcarla como hecha o descartada, filtra por oficio y genera el PDF marcado y un resumen para mandar por WhatsApp. El avance queda guardado en el teléfono.</p>
+            <p class="stack-linea">JavaScript · PDF.js · pdf-lib · SheetJS · Mobile first</p>
+            <div class="botones">
+              <a href="demo/ordenes-de-trabajo.html" class="boton boton--oscuro boton--chico" target="_blank" rel="noopener">Ver demo</a>
+            </div>
+          </div>
+        </article>
+        <article class="proyecto">
+          <img src="img/gestion-comercial.png" alt="Tablero del sistema de gestión comercial con ventas del mes" class="proyecto__imagen" loading="lazy">
+          <div class="proyecto__info">
+            <span class="chip chip--azul">Proyecto UTN · equipo de 3</span>
+            <h3>Sistema de gestión comercial</h3>
+            <p>Sistema completo para un comercio: clientes, ventas, productos, facturación, stock y cuenta corriente. Mi parte: la API de clientes con cuenta corriente y el tablero de inicio.</p>
+            <p class="stack-linea">Node.js · Express · API REST</p>
+          </div>
+        </article>
       </div>
+
+      <!-- Paginación: la arma script.js (2 proyectos por página). Si hay una sola página, no se muestra. -->
+      <nav class="paginacion" aria-label="Páginas de proyectos" hidden></nav>
     </section>
 
     <!-- ===== TRAYECTORIA ===== -->

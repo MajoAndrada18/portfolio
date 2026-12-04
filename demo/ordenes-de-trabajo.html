@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Órdenes de trabajo · Demo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Demo pública de "Órdenes de trabajo" para el portfolio.
+   Usa una planilla inventada: planta, equipos y números de orden son ficticios. */
+:root{color-scheme:light dark;--bg:light-dark(#efefea,#121314);--card:light-dark(#fff,#1d1f21);--ink:light-dark(#16181a,#ecebe6);--mut:light-dark(#5d6166,#a2a6ab);--line:light-dark(#d9d9d2,#33363a);--y:#ffd21f;--ok:light-dark(#0b7a4b,#3ccf8e);--no:light-dark(#c62f22,#ff6b5c);--sk:light-dark(#5b5f66,#9aa0a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.ot,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.demo{background:#16181a;color:#ecebe6;font-size:14px;padding:8px max(4vw,14px);text-align:center}
+.demo a{color:var(--y)}
+.top{background:var(--y);color:#16181a;padding:16px max(4vw,14px) 14px}
+.wrap{max-width:720px;margin:0 auto}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{font-size:30px;flex:1}
+.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 12px;white-space:nowrap;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:focus-visible,.chip:focus-visible,textarea:focus-visible,.li:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
+.btn.solid{background:#16181a;color:var(--y);border-color:#16181a}
+.meter{height:12px;background:rgba(0,0,0,.15);border-radius:6px;overflow:hidden;display:flex;margin-top:12px}
+.meter i{display:block;height:100%}
+.stats{font-size:15px;margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}
+main{padding:16px max(4vw,14px) 40px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;font:600 15px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{position:relative;background:var(--card);border-radius:16px;margin:14px 0;padding:22px 20px 18px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(0,0,0,.45);border-top:10px solid var(--y);touch-action:pan-y;transition:transform .18s ease,opacity .18s}
+.tag::before{content:"";position:absolute;top:-24px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.ot{font-size:44px;letter-spacing:.5px}
+.lbl{font-size:13px;color:var(--mut)}
+.desc{font-size:21px;font-weight:600;line-height:1.3;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 16px;border-top:1px dashed var(--line);padding-top:12px}
+.grid b{display:block;font-weight:600}
+.flag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--no);color:#fff;margin-left:8px;vertical-align:middle}
+.st{display:inline-block;font-size:14px;font-weight:600;padding:3px 10px;border-radius:6px;color:#fff}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts .btn{min-height:58px;font-size:18px;border-radius:12px}
+.go{background:var(--ok);border-color:var(--ok);color:#fff}
+.nogo{color:var(--no)}
+.sub{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.sub .btn{flex:1;color:var(--sk);border-width:1.5px}
+textarea{width:100%;font:16px Barlow,sans-serif;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:70px;resize:vertical}
+.panel{background:var(--card);border-radius:14px;padding:16px;margin-top:12px;border:1.5px solid var(--line)}
+.panel[hidden]{display:none}
+.done{text-align:center;padding:36px 20px}
+.big{font-size:40px}
+h2{font-size:24px;margin:28px 0 8px}
+.list{display:flex;flex-direction:column;gap:6px}
+.li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:10px 12px;border:1px solid var(--line);cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.li.cur{border:2px solid var(--ink)}
+.li small{color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;line-height:1.3}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.when{font-size:14px;color:var(--mut);white-space:nowrap;text-align:right}
+.note{font-size:13px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;display:flex;gap:12px;align-items:center;max-width:92vw}
+.toast.on{opacity:1;pointer-events:auto}
+.toast button{background:none;border:0;color:var(--y);font:700 15px Barlow,sans-serif;cursor:pointer;min-height:36px}
+@media(prefers-reduced-motion:reduce){.tag{transition:none}}
+@media(max-width:420px){.ot{font-size:38px}.desc{font-size:19px}}
+</style></head><body>
+<div class="demo">Demo con datos inventados · <a href="../index.html#proyectos">Volver al portfolio</a></div>
+<header class="top"><div class="wrap">
+  <div class="row"><h1>Órdenes de trabajo</h1>
+    <label class="btn solid" for="file">Cargar planilla</label>
+    <input id="file" type="file" accept=".pdf,.xlsx,.xls,.csv" hidden>
+  </div>
+  <div class="meter" id="meter" aria-hidden="true"></div>
+  <div class="stats" id="stats"></div>
+  <div class="note" id="src" style="color:#3b3d40"></div>
+</div></header>
+<main class="wrap">
+  <div class="chips" id="chips"></div>
+  <section id="stage"></section>
+  <button class="btn go" id="pdf" style="width:100%;margin-top:14px;min-height:52px;font-size:17px">Descargar PDF marcado</button>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" id="copy" style="flex:1;font-size:15px">Copiar resumen</button>
+    <button class="btn" id="copyT" style="flex:1;font-size:15px">Copiar tabla</button>
+    <a class="btn" id="wa" target="_blank" rel="noopener" style="flex:1">WhatsApp</a>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="reset" style="flex:1;font-size:15px;color:var(--sk);border-width:1.5px">Reiniciar demo</button></div>
+  <h2>Todas las órdenes</h2>
+  <div class="list" id="list"></div>
+  <p class="note">El avance queda guardado en este celular. La planilla de ejemplo es inventada; podés subir otra en PDF, Excel o CSV con las columnas “Orden de trabajo” y “Descripción”.</p>
+</main>
+<div class="toast" id="toast"><span id="tmsg"></span><button id="undo">Deshacer</button></div>
+<script>
+function tableFromItems(items){
+  const pages={};
+  for(const it of items){ if(!it.s||!it.s.trim())continue; (pages[it.p]??=[]).push(it); }
+  let cols=null; const out=[];
+  for(const p of Object.keys(pages).sort((a,b)=>a-b)){
+    const lines=[];
+    for(const it of pages[p]){ let l=lines.find(l=>Math.abs(l.y-it.y)<2.5); if(!l){l={y:it.y,its:[]};lines.push(l);} l.its.push(it); }
+    lines.sort((a,b)=>b.y-a.y);
+    for(const l of lines){
+      l.its.sort((a,b)=>a.x-b.x);
+      const txt=l.its.map(i=>i.s).join(' ');
+      if(/orden/i.test(txt)&&/descrip/i.test(txt)){ cols=l.its.map(i=>({x:i.x,n:i.s.trim()})); continue; }
+      if(!cols)continue;
+      const cells=cols.map(()=>''); cells.p=+p; cells.y=l.y;
+      for(const it of l.its){ let k=0; for(let c=0;c<cols.length;c++) if(cols[c].x<=it.x+2) k=c; cells[k]=(cells[k]?cells[k]+' ':'')+it.s.trim(); }
+      out.push(cells);
+    }
+  }
+  return {headers:cols?cols.map(c=>c.n):[],rows:out};
+}
+function tasksFromTable(headers,rows){
+  const H=headers.map(h=>String(h||'').trim());
+  const f=(re,from=0)=>{for(let i=from;i<H.length;i++) if(re.test(H[i])) return i; return -1;};
+  const iOt=f(/orden/i), iDesc=f(/descrip/i), iAct=f(/^activo$/i), iActD=iAct>=0?f(/descrip/i,iAct+1):-1;
+  const ix={ot:iOt,desc:iDesc,act:iAct,actD:iActD,ofi:f(/oficio|craft/i),dur:f(/duraci/i),ini:f(/inicio previsto|target start/i),estado:f(/estado|status/i),prio:f(/^prioridad$/i),ubic:f(/location desc|descripci.n de ubic/i),pos:f(/position|posici/i),tipo:f(/tipo/i)};
+  if(ix.ini<0) ix.ini=f(/inicio/i);
+  const g=(r,k)=>ix[k]>=0&&r[ix[k]]!=null?String(r[ix[k]]).trim():'';
+  const tasks=[];
+  for(const r of rows){
+    const ot=g(r,'ot');
+    if(/^\d{3,}$/.test(ot)){
+      tasks.push({p:r.p,y:r.y,ot,desc:g(r,'desc'),act:g(r,'act'),actD:g(r,'actD'),ofi:g(r,'ofi'),dur:g(r,'dur'),ini:g(r,'ini'),estado:g(r,'estado'),prio:g(r,'prio'),ubic:g(r,'ubic'),pos:g(r,'pos'),tipo:g(r,'tipo')});
+    } else if(tasks.length&&!ot&&g(r,'desc')&&r.filter(c=>String(c||'').trim()).length===1){
+      tasks[tasks.length-1].desc+=' '+g(r,'desc');
+    }
+  }
+  return tasks;
+}
+
+{
+const $=s=>document.querySelector(s);
+// Planilla inventada: las fechas se calculan desde hoy para que la demo siempre se vea actual.
+const SAMPLE=(()=>{
+  const fila=(ot,desc,act,actD,ofi,dur,dias,hora,ubic,tipo,prio)=>{
+    const d=new Date(); d.setDate(d.getDate()+dias);
+    const ini=`${d.getDate()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getFullYear()).slice(2)} ${hora}`;
+    return {ot,desc,act,actD,ofi,dur,ini,estado:'APROB',prio,ubic,pos:'',tipo};
+  };
+  const ENV=['ENV101','ENV101 / ENVASADORA L1'], CMP=['CMP02','CMP02 / COMPRESOR DE AIRE'], CLD=['CLD01','CLD01 / CALDERA'], CNT=['CNT05','CNT05 / CINTA TRANSPORTADORA'], TAB=['TAB03','TAB03 / TABLERO GENERAL'];
+  return [
+    fila('20431','LUBRICAR RODAMIENTOS DE MOTOR PRINCIPAL',...ENV,'MEC','0:20',-3,'8:00','PLANTA A [ENVASADO]','PREV','2'),
+    fila('20437','REVISAR AJUSTE DE BORNES EN TABLERO DE COMANDO',...TAB,'ELEC','0:30',-1,'7:00','PLANTA A [SALA ELÉCTRICA]','PREV','2'),
+    fila('20442','CONTROLAR NIVEL DE ACEITE DEL COMPRESOR',...CMP,'MEC','0:05',0,'7:30','PLANTA B [SERVICIOS]','PREV','2'),
+    fila('20445','MEDIR CONSUMO DE MOTOR DE CINTA CON PINZA AMPEROMÉTRICA',...CNT,'ELEC','0:15',0,'9:00','PLANTA A [ENVASADO]','PREV','3'),
+    fila('20448','VERIFICAR FUNCIONAMIENTO DE SENSOR DE PRESENCIA DE ENVASE',...ENV,'ELEC','0:30',0,'10:00','PLANTA A [ENVASADO]','PREV','2'),
+    fila('20451','PURGAR CONDENSADO DEL TANQUE PULMÓN',...CMP,'MEC','0:10',1,'7:30','PLANTA B [SERVICIOS]','PREV','2'),
+    fila('20455','CONTROLAR ESTADO DE PARADA DE EMERGENCIA',...CNT,'ELEC','0:10',1,'8:00','PLANTA A [ENVASADO]','PREV','1'),
+    fila('20458','REVISAR TENSIÓN Y ALINEACIÓN DE CORREA',...CNT,'MEC','0:30',2,'8:00','PLANTA A [ENVASADO]','PREV','2'),
+    fila('20462','LIMPIAR FILTRO DE AIRE DE ADMISIÓN',...CMP,'MEC','0:20',2,'10:00','PLANTA B [SERVICIOS]','PREV','3'),
+    fila('20466','TERMOGRAFÍA DE CONEXIONES EN TABLERO GENERAL',...TAB,'ELEC','1:00',3,'7:00','PLANTA A [SALA ELÉCTRICA]','PRED','2'),
+    fila('20470','CONTROLAR PRESOSTATO Y VÁLVULA DE SEGURIDAD',...CLD,'MEC','0:30',3,'9:00','PLANTA B [CALDERAS]','PREV','1'),
+    fila('20473','VERIFICAR FOTOCÉLULA DE QUEMADOR',...CLD,'ELEC','0:20',4,'9:00','PLANTA B [CALDERAS]','PREV','2'),
+    fila('20477','REEMPLAZAR CONTACTOR DE BOMBA DE ALIMENTACIÓN',...CLD,'ELEC','1:30',5,'8:00','PLANTA B [CALDERAS]','CORR','1'),
+    fila('20480','REAJUSTAR GUÍAS LATERALES DE CINTA',...CNT,'MEC','0:45',6,'8:00','PLANTA A [ENVASADO]','CORR','3'),
+  ];
+})();
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KEY='ot-demo-state';
+const REASONS=['Equipo en producción','Sin acceso al equipo','Falta repuesto o material','Ya realizada / duplicada','Reprogramada'];
+const ST={ok:['Hecha','var(--ok)','✓'],no:['Descartada','var(--no)','✕'],skip:['Para después','var(--sk)','↷']};
+const fresh=()=>({name:'Planilla de ejemplo (datos inventados)',src:'sample',tasks:SAMPLE,res:{},filter:'Todas',cur:null});
+let S=LS.get(KEY)||fresh();
+if(S.src==='sample') S.tasks=SAMPLE;
+let last=null, mode=null;
+const parseD=s=>{const m=String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/);if(!m)return null;let y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,m[1],+(m[4]||0),+(m[5]||0));};
+const fmtD=d=>d?d.toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'})+(d.getHours()?' · '+d.toTimeString().slice(0,5):''):'Sin fecha';
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d;};
+const save=()=>LS.set(KEY,S);
+function view(){
+  const f=S.filter;
+  return S.tasks.map((t,i)=>({...t,i,d:parseD(t.ini)})).filter(t=>f==='Todas'||t.ofi===f).sort((a,b)=>(a.d?.getTime()??9e15)-(b.d?.getTime()??9e15));
+}
+function nextPending(v){const r=S.res;return v.find(t=>!r[t.ot])||v.find(t=>r[t.ot]?.s==='skip')||null;}
+function current(v){
+  if(S.cur&&v.some(t=>t.ot===S.cur)&&(!S.res[S.cur]||mode==='view')) return v.find(t=>t.ot===S.cur);
+  const n=nextPending(v); S.cur=n?n.ot:null; return n;
+}
+function render(){
+  const v=view(), all=S.tasks, r=S.res;
+  const c={ok:0,no:0,skip:0}; all.forEach(t=>{const s=r[t.ot]?.s;if(s)c[s]++;});
+  const n=all.length, pend=n-c.ok-c.no;
+  $('#meter').innerHTML=['ok','no','skip'].map(k=>`<i style="width:${n?c[k]/n*100:0}%;background:${k==='ok'?'#0b7a4b':k==='no'?'#c62f22':'#5b5f66'}"></i>`).join('');
+  $('#stats').innerHTML=`<span><b>${c.ok}</b> hechas</span><span><b>${c.no}</b> descartadas</span><span><b>${pend}</b> pendientes de ${n}</span>`;
+  $('#src').textContent=S.name;
+  const ofis=['Todas',...new Set(all.map(t=>t.ofi).filter(Boolean))];
+  $('#chips').innerHTML=ofis.map(o=>`<button class="chip" data-f="${esc(o)}" aria-pressed="${S.filter===o}">${esc(o==='MEC'?'Mecánica':o==='ELEC'?'Eléctrica':o)} · ${o==='Todas'?n:all.filter(t=>t.ofi===o).length}</button>`).join('');
+  const t=current(v);
+  if(!t){
+    $('#stage').innerHTML=`<div class="tag done"><div class="big">¡Listo!</div><p>No quedan órdenes pendientes${S.filter!=='Todas'?' en este filtro':''}. ${c.ok} hechas, ${c.no} descartadas.</p><p class="note">Usá “Copiar resumen” para mandarlo.</p></div>`;
+  } else {
+    const d=parseD(t.ini), late=d&&d<today(), res=r[t.ot];
+    $('#stage').innerHTML=`<article class="tag" id="tag">
+      <div class="lbl">Orden de trabajo</div>
+      <div class="ot">${esc(t.ot)}${late&&!res?'<span class="flag">Atrasada</span>':''}${res?` <span class="st" style="background:${ST[res.s][1]}">${ST[res.s][0]}</span>`:''}</div>
+      <p class="desc">${esc(t.desc)}</p>
+      <div class="grid">
+        <div><span class="lbl">Inicio previsto</span><b>${esc(fmtD(d))}</b></div>
+        <div><span class="lbl">Oficio</span><b>${esc(t.ofi||'—')}</b></div>
+        <div><span class="lbl">Duración</span><b>${esc(t.dur||'—')}</b></div>
+        <div><span class="lbl">Activo</span><b>${esc(t.act)} ${t.actD?'· '+esc(t.actD):''}</b></div>
+        <div><span class="lbl">Ubicación</span><b>${esc(t.ubic||'—')}</b></div>
+        <div><span class="lbl">Tipo · Prioridad</span><b>${esc(t.tipo||'—')} · ${esc(t.prio||'—')}</b></div>
+      </div>
+      ${res?.n?`<p class="note" style="margin:12px 0 0">Nota: ${esc(res.n)}</p>`:''}
+    </article>
+    <div class="acts"><button class="btn go" id="bOk">✓ Hecha</button><button class="btn nogo" id="bNo">✕ Descartar</button></div>
+    <div class="sub"><button class="btn" id="bSkip">Para después</button><button class="btn" id="bNote">Agregar nota</button>${res?'<button class="btn" id="bClr">Volver a pendiente</button>':''}</div>
+    <div class="panel" id="pNo" ${mode==='no'?'':'hidden'}><b>¿Por qué se descarta?</b><div class="chips" style="flex-wrap:wrap;margin:10px 0">${REASONS.map(x=>`<button class="chip" data-r="${esc(x)}">${esc(x)}</button>`).join('')}</div><textarea id="tNo" placeholder="Otro motivo (opcional)"></textarea><div class="row" style="margin-top:10px"><button class="btn nogo" id="bNoOk" style="flex:1">Confirmar descarte</button><button class="btn" id="bCancel">Cancelar</button></div></div>
+    <div class="panel" id="pNote" ${mode==='note'?'':'hidden'}><textarea id="tNote" placeholder="Ej: nivel OK, se agregó aceite">${esc(res?.n||'')}</textarea><div class="row" style="margin-top:10px"><button class="btn go" id="bNoteOk" style="flex:1">Guardar como hecha</button><button class="btn" id="bCancel2">Cancelar</button></div></div>`;
+    bindCard(t);
+  }
+  $('#list').innerHTML=v.map(x=>{const s=r[x.ot]?.s, d=x.d, late=d&&d<today()&&!s;
+    return `<button class="li${t&&x.ot===t.ot?' cur':''}" data-ot="${esc(x.ot)}"><span class="dot" style="${s?`background:${ST[s][1]};border-color:${ST[s][1]}`:''}">${s?ST[s][2]:''}</span><span><span class="d">${esc(x.desc)}</span><small>${esc(x.ot)} · ${esc(x.ofi)}${r[x.ot]?.n?' · '+esc(r[x.ot].n):''}</small></span><span class="when" style="${late?'color:var(--no)':''}">${esc(d?d.toLocaleDateString('es-AR',{day:'numeric',month:'numeric'}):'—')}</span></button>`;}).join('')||'<p class="note">No hay órdenes en este filtro.</p>';
+  const sum=summary(); $('#wa').href='https://wa.me/?text='+encodeURIComponent(sum.length>1800?sum.slice(0,1800)+'…':sum);
+  save();
+}
+function mark(t,s,n){last={ot:t.ot,prev:S.res[t.ot]||null};S.res[t.ot]={s,n:n||'',at:new Date().toLocaleString('es-AR')};mode=null;S.cur=null;
+  const el=$('#tag'); const go=()=>{render();toast(`${t.ot} · ${ST[s][0]}`);};
+  if(el&&!matchMedia('(prefers-reduced-motion:reduce)').matches){el.style.transform=`translateX(${s==='ok'?120:s==='no'?-120:0}%)`;el.style.opacity=0;setTimeout(go,170);}else go();}
+function bindCard(t){
+  $('#bOk').onclick=()=>mark(t,'ok',S.res[t.ot]?.n);
+  $('#bNo').onclick=()=>{mode='no';render();$('#pNo').scrollIntoView({block:'nearest',behavior:'smooth'});};
+  $('#bSkip').onclick=()=>mark(t,'skip');
+  $('#bNote').onclick=()=>{mode='note';render();$('#tNote').focus();};
+  if($('#bClr')) $('#bClr').onclick=()=>{last={ot:t.ot,prev:S.res[t.ot]};delete S.res[t.ot];mode='view';render();};
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>mark(t,'no',b.dataset.r+($('#tNo').value.trim()?': '+$('#tNo').value.trim():'')));
+  if($('#bNoOk')) $('#bNoOk').onclick=()=>mark(t,'no',$('#tNo').value.trim()||'Sin motivo');
+  [$('#bCancel'),$('#bCancel2')].forEach(b=>b&&(b.onclick=()=>{mode=null;render();}));
+  if($('#bNoteOk')) $('#bNoteOk').onclick=()=>mark(t,'ok',$('#tNote').value.trim());
+  const el=$('#tag'); let x0=null;
+  el.onpointerdown=e=>{x0=e.clientX;};
+  el.onpointermove=e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)>8)el.style.transform=`translateX(${dx}px) rotate(${dx/40}deg)`;};
+  el.onpointerup=el.onpointercancel=e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;el.style.transform='';if(dx>110)mark(t,'ok');else if(dx<-110){mode='no';render();}};
+}
+let tt; function toast(m){$('#tmsg').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),4000);}
+$('#undo').onclick=()=>{if(!last)return;if(last.prev)S.res[last.ot]=last.prev;else delete S.res[last.ot];S.cur=last.ot;mode='view';last=null;$('#toast').classList.remove('on');render();};
+$('#chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;S.filter=b.dataset.f;S.cur=null;mode=null;render();};
+$('#list').onclick=e=>{const b=e.target.closest('[data-ot]');if(!b)return;S.cur=b.dataset.ot;mode='view';render();window.scrollTo({top:0,behavior:'smooth'});};
+$('#reset').onclick=()=>{S=fresh();mode=null;last=null;render();toast('Demo reiniciada');};
+function summary(){
+  const r=S.res, g=s=>S.tasks.filter(t=>r[t.ot]?.s===s);
+  const L=[`Órdenes de trabajo — ${new Date().toLocaleDateString('es-AR')}`,`Hechas ${g('ok').length} · Descartadas ${g('no').length} · Pendientes ${S.tasks.length-g('ok').length-g('no').length}`,''];
+  if(g('ok').length){L.push('✅ Hechas:');g('ok').forEach(t=>L.push(`${t.ot} ${t.desc}${r[t.ot].n?' ('+r[t.ot].n+')':''}`));L.push('');}
+  if(g('no').length){L.push('❌ Descartadas:');g('no').forEach(t=>L.push(`${t.ot} ${t.desc} — ${r[t.ot].n}`));}
+  return L.join('\n');
+}
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg);}catch(e){toast('No se pudo copiar en este navegador');}}
+$('#copy').onclick=()=>copy(summary(),'Resumen copiado');
+$('#copyT').onclick=()=>copy(['OT\tDescripción\tOficio\tInicio previsto\tEstado\tNota\tMarcada'].concat(S.tasks.map(t=>{const x=S.res[t.ot];return [t.ot,t.desc,t.ofi,t.ini,x?ST[x.s][0]:'Pendiente',x?.n||'',x?.at||''].join('\t');})).join('\n'),'Tabla copiada: pegala en Excel');
+const load=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s);});
+$('#file').onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return; toast('Leyendo '+f.name+'…');
+  try{
+    let tasks;
+    if(/\.pdf$/i.test(f.name)){
+      if(!window.pdfjsLib){await load('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');await load('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js');}
+      const buf=new Uint8Array(await f.arrayBuffer()); const doc=await pdfjsLib.getDocument({data:buf}).promise; const items=[];
+      for(let p=1;p<=doc.numPages;p++){const tc=await (await doc.getPage(p)).getTextContent();for(const it of tc.items)items.push({p,x:it.transform[4],y:it.transform[5],s:it.str});}
+      const tb=tableFromItems(items); tasks=tasksFromTable(tb.headers,tb.rows);
+    } else {
+      if(!window.XLSX) await load('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+      const wb=XLSX.read(await f.arrayBuffer()); const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''});
+      const h=rows.findIndex(r=>r.some(c=>/orden/i.test(c))); tasks=h<0?[]:tasksFromTable(rows[h],rows.slice(h+1));
+    }
+    if(!tasks.length){toast('No encontré órdenes: ¿tiene la columna “Orden de trabajo”?');return;}
+    const keep={}; for(const t of tasks) if(S.res[t.ot]) keep[t.ot]=S.res[t.ot];
+    S={name:f.name+' · '+tasks.length+' órdenes',src:'table',tasks,res:keep,filter:'Todas',cur:null}; mode=null; render(); toast(tasks.length+' órdenes cargadas');
+  }catch(err){toast('No pude leer el archivo');}
+  e.target.value='';
+};
+
+const ansi=t=>String(t??'').replace(/[✓✅]/g,'OK').replace(/[✕❌]/g,'X').replace(/[—–]/g,'-').replace(/[“”]/g,'"').replace(/[^\x20-\x7E\xA0-\xFF]/g,'');
+async function buildPdf(){
+  if(!window.PDFLib) await load('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js');
+  const {PDFDocument,StandardFonts,rgb}=PDFLib;
+  const C={ok:rgb(.04,.48,.29),no:rgb(.78,.18,.13),skip:rgb(.36,.37,.4)};
+  const doc=await PDFDocument.create();
+  const F=await doc.embedFont(StandardFonts.Helvetica), FB=await doc.embedFont(StandardFonts.HelveticaBold);
+  const r=S.res;
+  const W=595,H=842,M=44; let pg=doc.addPage([W,H]), y=H-M;
+  const wrap=(txt,size,font,max)=>{const out=[];let line='';for(const w of ansi(txt).split(/\s+/)){const t=line?line+' '+w:w;if(font.widthOfTextAtSize(t,size)>max&&line){out.push(line);line=w;}else line=t;}if(line)out.push(line);return out.length?out:[''];};
+  const need=h=>{if(y-h<M){pg=doc.addPage([W,H]);y=H-M;}};
+  const text=(t,o)=>pg.drawText(ansi(t),{font:F,size:10,color:rgb(.09,.09,.1),...o});
+  const g=s=>S.tasks.filter(t=>(r[t.ot]?.s||'pend')===s);
+  const today=new Date().toLocaleDateString('es-AR');
+  pg.drawRectangle({x:0,y:H-8,width:W,height:8,color:rgb(1,.82,.12)});
+  text('Resumen de órdenes de trabajo',{x:M,y:y-14,size:20,font:FB}); y-=34;
+  text(`${today} · ${S.name}`,{x:M,y,size:10,color:rgb(.36,.37,.4)}); y-=22;
+  text(`Hechas: ${g('ok').length}     Descartadas: ${g('no').length}     Para después: ${g('skip').length}     Pendientes: ${g('pend').length}     Total: ${S.tasks.length}`,{x:M,y,size:11,font:FB}); y-=26;
+  const sec=(title,list,col,showNote)=>{ if(!list.length) return; need(64);
+    pg.drawRectangle({x:M,y:y-6,width:W-2*M,height:22,color:col});
+    text(`${title} (${list.length})`,{x:M+10,y:y+1,size:12,font:FB,color:rgb(1,1,1)}); y-=26;
+    const head=()=>{text('OT',{x:M+10,y,size:8,font:FB,color:rgb(.4,.41,.44)});text('DESCRIPCIÓN',{x:M+70,y,size:8,font:FB,color:rgb(.4,.41,.44)});y-=8;pg.drawLine({start:{x:M,y},end:{x:W-M,y},thickness:.8,color:col});y-=14;};
+    head(); let z=0;
+    for(const t of list){ const x=r[t.ot]; const DW=W-2*M-80;
+      const lines=wrap(t.desc,10,F,DW); const note=showNote&&x?.n?wrap((x.s==='no'?'Motivo: ':'Nota: ')+x.n,9,FB,DW-16):[];
+      const h=lines.length*13+(note.length?note.length*12+6:0)+10;
+      if(y-h<M){pg=doc.addPage([W,H]);y=H-M;head();}
+      if(z++%2) pg.drawRectangle({x:M,y:y-h+14,width:W-2*M,height:h,color:rgb(.95,.95,.94)});
+      text(t.ot,{x:M+10,y,size:10,font:FB});
+      lines.forEach((l,i)=>text(l,{x:M+70,y:y-i*13,size:10}));
+      if(note.length){const ny=y-lines.length*13-3; pg.drawRectangle({x:M+70,y:ny-(note.length-1)*12-3,width:2.5,height:note.length*12+1,color:col});
+        note.forEach((l,i)=>text(l,{x:M+78,y:ny-i*12,size:9,font:FB,color:col}));}
+      y-=h;
+    } y-=16; };
+  sec('Descartadas',g('no'),C.no,true);
+  sec('Hechas',g('ok'),C.ok,true);
+  sec('Para después',g('skip'),C.skip,false);
+  sec('Pendientes',g('pend'),rgb(.09,.09,.1),false);
+  return await doc.save();
+}
+$('#pdf').onclick=async e=>{
+  const b=e.currentTarget, lbl=b.textContent; b.disabled=true; b.textContent='Armando PDF…';
+  const d=new Date(), name=`OT-marcadas-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.pdf`;
+  try{
+    const bytes=await buildPdf(); const blob=new Blob([bytes],{type:'application/pdf'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000); toast('PDF descargado');
+  }catch(err){ toast('No pude armar el PDF'); }
+  b.disabled=false; b.textContent=lbl;
+};
+render();
+}
+</script></body></html>
